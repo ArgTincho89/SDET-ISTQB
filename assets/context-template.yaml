@@ -1,0 +1,63 @@
+# Contexto del Proyecto
+# Completá este archivo con los datos de tu proyecto.
+# El SDET lo carga al inicio de cada sesión y lo actualiza a medida que aprende.
+#
+# Clave de memoria: qa-patterns/{proyecto}/context
+# Estructura documentada en: references/project-learning.md
+
+metadata:
+  nombre: ""                    # Nombre del proyecto
+  creado: ""                    # Fecha de creación
+  ultima_actualizacion: ""      # Última vez que se actualizó
+
+# Producto: para qué existe y qué pasa si falla.
+# Es lo que permite dimensionar el riesgo real y evitar ceremonia de más.
+producto:
+  que_hace: ""                  # En una frase
+  quien_lo_usa: ""              # Usuarios reales, volumen aproximado
+  impacto_si_falla: ""          # Qué se pierde: dinero, datos, tiempo, reputación
+
+# Stack tecnológico
+stack:
+  lenguaje: []                  # TypeScript, Python, Java, etc.
+  backend: ""                   # Node.js, Spring, Django, etc.
+  frontend: ""                  # React, Vue, Angular, etc.
+  base_datos: ""                # PostgreSQL, MongoDB, etc.
+  servicios_externos: []        # APIs de terceros, pasarelas de pago, etc.
+  infraestructura: ""           # AWS, Azure, Vercel, on-prem, etc.
+  ci_cd: ""                     # GitHub Actions, GitLab CI, ninguno, etc.
+
+# Testing actual
+testing:
+  frameworks_unit: []           # Jest, JUnit, pytest, etc.
+  frameworks_e2e: []            # Playwright, Cypress, etc.
+  frameworks_api: []            # REST Assured, Supertest, etc.
+  que_esta_cubierto: []         # Áreas con tests
+  que_no_esta_cubierto: []      # Gaps conocidos
+
+# Convenciones del proyecto
+convenciones:
+  naming_tests: ""              # .spec.ts, .test.ts, etc.
+  ubicacion_tests: ""           # tests/, junto al código, etc.
+  estructura_tests: ""          # describe/it, nested, etc.
+  estilo_preferido: ""          # fixtures, page objects, builders, etc.
+  notas: ""                     # Cualquier otra regla a respetar
+
+# Zonas de riesgo — con evidencia, no intuición
+riesgos:
+  - modulo: ""                  # Módulo o área
+    por_que: ""                 # Evidencia: historial de bugs, complejidad, criticidad
+
+# Decisiones del usuario (VINCULANTE)
+# Caminos que el usuario eligió distinto a lo recomendado.
+# Se respetan sin reabrir la discusión ni repetir la advertencia.
+decisiones_usuario:
+  - decision: ""                # Qué decidió
+    riesgo_advertido: ""        # Riesgo que ya se le comunicó una vez
+    fecha: ""
+
+# Conceptos ya explicados
+# Alimenta la calibración docente: lo que está acá se referencia, no se re-explica.
+conceptos_explicados:
+  - concepto: ""                # Ej: Boundary Value Analysis
+    fecha: ""
