@@ -4,8 +4,8 @@ Skill de ingeniería de calidad y testing alineada a **ISTQB** (Foundation v4.0 
 empaquetada en el formato portable de *Agent Skills*: `SKILL.md` como punto de entrada y
 `references/` con el conocimiento profundo, cargado bajo demanda.
 
-Derivada del agente **Patesi**, conservando su núcleo SDET y su metodología ISTQB, y dejando fuera
-las capas organizacionales (modelo SQEM/Seidor y metodología de cliente).
+Pensada para ser portable entre agentes: mismo contenido, sin capas organizacionales propietarias
+(modelo SQEM/Seidor, metodología de cliente) que no aplican fuera de un contexto específico.
 
 ---
 
@@ -53,26 +53,38 @@ completo ronda los 230 KB, pero nunca se carga entero.
 
 ## Instalación
 
-La skill es un directorio autocontenido. Se instala copiando la carpeta completa dentro del
-directorio de skills de cada cliente, con el nombre `sdet-istqb` (debe coincidir con el `name` del
-frontmatter).
+La skill es un directorio autocontenido, en el formato abierto **Agent Skills**. Se instala
+copiando la carpeta completa dentro del directorio de skills de cada cliente, con el nombre
+`sdet-istqb` (debe coincidir con el `name` del frontmatter).
 
-| Cliente | Directorio de skills |
-|---|---|
-| **Claude Code** | `~/.claude/skills/sdet-istqb/` (usuario) o `.claude/skills/sdet-istqb/` (proyecto) |
-| **OpenCode** | `~/.config/opencode/skills/sdet-istqb/` |
-| **GitHub Copilot** | `~/.copilot/skills/sdet-istqb/` |
+Varios clientes ya leen las mismas rutas por compatibilidad, así que una sola copia cubre más de
+un agente:
+
+| Cliente | Dónde busca skills | Nota |
+|---|---|---|
+| **Claude Code** | `~/.claude/skills/` (usuario) o `.claude/skills/` (proyecto) | Única ruta que lee |
+| **Cursor** (≥2.4) | `~/.cursor/skills/` / `.cursor/skills/`, **y también** `~/.claude/skills/` / `.claude/skills/` | No necesita copia propia: la de Claude Code ya le sirve |
+| **GitHub Copilot** | `~/.copilot/skills/` o `~/.agents/skills/` (usuario); `.github/skills/`, `.claude/skills/` o `.agents/skills/` (proyecto) | |
+| **OpenCode** | `~/.config/opencode/skills/`, y también `~/.claude/skills/` / `~/.agents/skills/` como fallback | Ver advertencia abajo |
+| **Codex, Gemini CLI, Rovo Dev y otros** | `~/.agents/skills/` / `.agents/skills/` (convención universal) | |
+
+Por eso el instalador apunta por defecto a `~/.claude/skills/`, `~/.copilot/skills/` y
+`~/.agents/skills/`: con esas tres rutas quedan cubiertos Claude Code, Cursor, Copilot, OpenCode
+(como fallback) y cualquier agente que siga la convención `.agents/skills`.
 
 ### Con el script
 
 ```powershell
-# Instala en Claude Code y Copilot (no toca OpenCode)
+# Instala en el directorio del usuario: Claude Code, Cursor, Copilot y la convención .agents/skills
 .\install.ps1
+
+# Instala dentro de un proyecto puntual en vez del directorio del usuario
+.\install.ps1 -ProjectPath 'C:\ruta\al\proyecto-cliente'
 
 # Ver qué haría, sin escribir nada
 .\install.ps1 -WhatIf
 
-# Sumar OpenCode (ver advertencia abajo)
+# Sumar también la ruta específica de OpenCode (ver advertencia abajo)
 .\install.ps1 -IncludeOpenCode
 
 # Sobrescribir una instalación existente
@@ -81,10 +93,12 @@ frontmatter).
 
 El script nunca sobrescribe una carpeta existente sin `-Force`.
 
-> **Advertencia sobre OpenCode:** en este equipo hay una skill `sdet-istqb` ya instalada en
-> `~/.config/opencode/skills/`, que es el módulo de referencia ISTQB que usa el agente Patesi.
-> Instalar este paquete la reemplaza y cambia el comportamiento de Patesi. Por eso OpenCode queda
-> fuera del destino por defecto: se incluye solo con `-IncludeOpenCode`.
+> **Advertencia sobre OpenCode:** si en este equipo ya existe **otra** skill llamada `sdet-istqb`
+> en `~/.config/opencode/skills/` (con contenido distinto a este paquete), esa ruta queda fuera del
+> destino por defecto — se suma solo con `-IncludeOpenCode`, para no reemplazarla sin querer.
+> Ojo: OpenCode también lee `~/.claude/skills/` y `~/.agents/skills/` como fallback, que sí son
+> destino por defecto de este script. Si tenés una skill con ese nombre en esas rutas, revisá cuál
+> de las dos gana antes de asumir cuál se ejecuta.
 
 ### Manual
 
@@ -131,12 +145,11 @@ Quedó fuera deliberadamente todo lo que no es ISTQB ni SDET genérico:
 - **SQEM / Seidor** — clasificación por NAQ, tipologías, matriz y definición de quality gates
   QG0–QG7, controles, anexo IA y gobernanza. Es metodología propietaria de una organización.
 - **Metodología de cliente** — perfil de cliente y onboarding.
-- **Auto-auditoría del agente** — revisión de coherencia interna de la propia definición de Patesi.
-- **Los tres modos de Patesi** — la skill opera en un único modo: ISTQB + buenas prácticas de
-  industria. Toda la bifurcación por modo fue eliminada del contenido.
+- **Modos o perfiles por organización** — la skill opera en un único modo: ISTQB + buenas prácticas
+  de industria, sin bifurcación por cliente ni auto-auditoría de un agente propio.
 
 ---
 
 ## Licencia
 
-Apache-2.0, heredada del proyecto Patesi.
+Apache-2.0.
