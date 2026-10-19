@@ -14,6 +14,9 @@ Pensada para ser portable entre agentes: mismo contenido, sin capas organizacion
 ```
 sdet-istqb/
 ├── SKILL.md                     # Punto de entrada: identidad, protocolo, workflow, ruteo
+├── LICENSE                      # Apache-2.0
+├── install.ps1                  # Instalador multi-agente (usuario o -ProjectPath)
+├── validate.ps1                 # Valida consistencia del paquete (frontmatter, ruteo, huérfanos)
 ├── references/                  # 26 módulos de conocimiento, uno por dominio
 │   ├── istqb.md
 │   ├── test-strategy.md
@@ -103,6 +106,19 @@ El script nunca sobrescribe una carpeta existente sin `-Force`.
 ### Manual
 
 Copiá `SKILL.md`, `references/` y `assets/` a `<directorio-de-skills>/sdet-istqb/`.
+
+### Validación del paquete
+
+Antes de distribuir o después de editar cualquier referencia, corré:
+
+```powershell
+.\validate.ps1
+```
+
+Chequea, sin dependencias externas: que `SKILL.md` tenga frontmatter válido, que el `LICENSE`
+declarado exista y coincida, que cada archivo de `references/` esté en la tabla de ruteo (y
+viceversa, sin huérfanos), y que ninguna referencia tenga frontmatter propio. Termina con código
+de salida `1` si encuentra fallas, para poder usarlo en CI.
 
 ---
 

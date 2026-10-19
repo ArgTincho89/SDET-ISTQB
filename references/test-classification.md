@@ -191,3 +191,6 @@ Casos de prueba para el checkout de un comercio electrónico:
 | Candidato a release | S + M + L (11 tests) | 45 min | Bloquear release |
 | Release mayor | Todos (12 tests) | 60 min | Revisión manual |
 ```
+
+**Nota:** el timeout de cada etapa es un presupuesto con margen operativo (cola de CI, arranque de entorno,
+reintentos), no la suma exacta de los tiempos estimados por clase.
