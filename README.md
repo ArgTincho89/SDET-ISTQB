@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # SDET-ISTQB
 
 Skill de ingeniería de calidad y testing alineada a **ISTQB** (Foundation v4.0 + Advanced Core),
